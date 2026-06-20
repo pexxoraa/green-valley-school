@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Valley School — Where Every Child's Potential Takes Root</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ===================== TOKENS ===================== */
+:root{
+  --navy:#143A5C;
+  --blue:#2C7CC1;
+  --blue-deep:#1E5F94;
+  --leaf:#3DA35D;
+  --leaf-deep:#2E8047;
+  --leaf-tint:#EAF6EC;
+  --blue-tint:#EAF3FB;
+  --sun:#F0A23B;
+  --sun-tint:#FDF1E0;
+  --cream:#FBFBF7;
+  --white:#FFFFFF;
+  --ink:#1E2A33;
+  --mist:#62707C;
+  --line:#E1E8E4;
+  --shadow: 0 10px 30px -12px rgba(20,58,92,0.18);
+  --shadow-sm: 0 4px 14px -6px rgba(20,58,92,0.15);
+  --radius:18px;
+  --radius-sm:12px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Baloo 2',system-ui,sans-serif;
+  margin:0 0 .5em 0;
+  line-height:1.18;
+  color:var(--navy);
+  font-weight:700;
+}
+p{margin:0 0 1em 0;color:var(--mist);}
+a{color:var(--blue-deep);text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+section{position:relative;}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* ===================== UTILITIES ===================== */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--leaf-deep);background:var(--leaf-tint);
+  padding:6px 14px;border-radius:999px;margin-bottom:14px;
+}
+.eyebrow.blue{color:var(--blue-deep);background:var(--blue-tint);}
+.eyebrow.sun{color:#8a5a13;background:var(--sun-tint);}
+.section-head{max-width:680px;margin:0 auto 44px;text-align:center;}
+.section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);}
+.section-head p{font-size:1.05rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--leaf);color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{background:var(--leaf-deep);}
+.btn-outline{border-color:var(--white);color:var(--white);}
+.btn-outline:hover{background:rgba(255,255,255,0.12);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:#0f2c47;}
+.btn-sm{padding:9px 18px;font-size:.85rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);
+}
+.grid{display:grid;gap:24px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.icon-wrap{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:var(--leaf-tint);color:var(--leaf-deep);flex:none;
+}
+.icon-wrap.blue{background:var(--blue-tint);color:var(--blue-deep);}
+.icon-wrap.sun{background:var(--sun-tint);color:#8a5a13;}
+.tag{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;
+}
+.tag-new{background:#FDECEC;color:#C0392B;}
+.tag-event{background:var(--blue-tint);color:var(--blue-deep);}
+.tag-info{background:var(--leaf-tint);color:var(--leaf-deep);}
+.divider-hill{display:block;width:100%;height:64px;margin-top:-1px;}
+
+/* ===================== HEADER / NAV ===================== */
+header.site{
+  position:sticky;top:0;z-index:100;background:rgba(251,251,247,0.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;border:none;background:none;padding:0;text-align:left;}
+.brand-mark{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  background:linear-gradient(155deg,var(--blue) 0%, var(--leaf) 100%);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Baloo 2';font-weight:700;font-size:1.15rem;
+}
+.brand-text strong{display:block;font-family:'Baloo 2';font-weight:700;color:var(--navy);font-size:1.08rem;line-height:1.15;}
+.brand-text span{display:block;font-size:.72rem;color:var(--mist);letter-spacing:.03em;}
+nav.main-nav{display:flex;align-items:center;gap:4px;}
+nav.main-nav button.nav-link{
+  background:none;border:none;font-weight:600;font-size:.92rem;color:var(--ink);
+  padding:9px 14px;border-radius:999px;transition:background .15s, color .15s;
+}
+nav.main-nav button.nav-link:hover{background:var(--leaf-tint);color:var(--leaf-deep);}
+nav.main-nav button.nav-link.active{background:var(--navy);color:#fff;}
+.nav-cta{display:flex;align-items:center;gap:10px;}
+.hamburger{display:none;background:none;border:none;padding:6px;}
+.mobile-panel{display:none;}
+
+@media (max-width: 980px){
+  nav.main-nav{display:none;}
+  .nav-cta .btn-navy.desktop-only{display:none;}
+  .hamburger{display:flex;}
+  .mobile-panel.open{
+    display:block;border-top:1px solid var(--line);background:var(--white);
+    padding:10px 24px 18px;
+  }
+  .mobile-panel button.nav-link{
+    display:block;width:100%;text-align:left;background:none;border:none;
+    padding:12px 4px;font-weight:600;font-size:1rem;color:var(--ink);border-bottom:1px solid var(--line);
+  }
+  .mobile-panel button.nav-link.active{color:var(--leaf-deep);}
+  .mobile-panel .btn{width:100%;margin-top:12px;}
+}
+
+/* ===================== HERO ===================== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#EAF3FB 0%, #F7FBF8 60%, var(--cream) 100%);
+  padding:64px 0 0;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:0 24px;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
+}
+.hero-copy h1{font-size:clamp(2.1rem,4.4vw,3.1rem);}
+.hero-copy p.lead{font-size:1.12rem;max-width:480px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+.hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-family:'Baloo 2';font-size:1.5rem;color:var(--navy);}
+.hero-stats div span{font-size:.82rem;color:var(--mist);}
+.hero-art{position:relative;}
+.hero-art svg{width:100%;height:auto;}
+
+@media (max-width: 860px){
+  .hero-inner{grid-template-columns:1fr;text-align:left;}
+  .hero-art{order:-1;}
+}
+
+/* ===================== PAGE SCAFFOLD ===================== */
+.page{display:none;}
+.page.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.page-banner{
+  background:linear-gradient(120deg,var(--navy) 0%, var(--blue-deep) 100%);
+  color:#fff;padding:54px 0 80px;
+}
+.page-banner h1{color:#fff;font-size:clamp(1.8rem,3.6vw,2.5rem);}
+.page-banner p{color:#cfe2f0;max-width:560px;font-size:1.02rem;}
+.breadcrumb{font-size:.85rem;color:#aecbe2;margin-bottom:10px;font-weight:600;}
+.breadcrumb span{color:#fff;}
+
+.block{padding:72px 0;}
+.block.tight{padding:48px 0;}
+.block.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.block.navy{background:var(--navy);color:#fff;}
+.block.navy h2, .block.navy h3{color:#fff;}
+.block.navy p{color:#c7d9e6;}
+
+@media (max-width:860px){
+  .grid-2{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:560px){
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .block{padding:52px 0;}
+}
+
+/* ===================== ICONS ===================== */
+.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ===================== HOME: FEATURES ===================== */
+.feature-card{display:flex;gap:16px;align-items:flex-start;}
+.feature-card h3{font-size:1.08rem;margin-bottom:4px;}
+.feature-card p{font-size:.94rem;margin:0;}
+
+/* ===================== PRINCIPAL ===================== */
+.principal-card{
+  display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:36px;box-shadow:var(--shadow-sm);
+}
+.principal-photo{
+  width:200px;height:200px;border-radius:50%;margin:0 auto;
+  background:linear-gradient(155deg,var(--blue) 0%, var(--leaf) 100%);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-family:'Baloo 2';font-size:3rem;font-weight:700;border:6px solid var(--leaf-tint);
+}
+.quote-mark{font-family:'Baloo 2';font-size:2.6rem;color:var(--leaf);line-height:0;display:block;margin-bottom:6px;}
+@media (max-width:760px){.principal-card{grid-template-columns:1fr;text-align:center;}.principal-photo{margin-bottom:6px;}}
+
+/* ===================== NOTICE BOARD / EVENTS PREVIEW ===================== */
+.notice-item, .event-item{
+  display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);
+}
+.notice-item:last-child, .event-item:last-child{border-bottom:none;}
+.date-chip{
+  flex:none;width:58px;text-align:center;background:var(--blue-tint);border-radius:10px;padding:8px 4px;
+}
+.date-chip strong{display:block;font-family:'Baloo 2';font-size:1.2rem;color:var(--navy);}
+.date-chip span{display:block;font-size:.68rem;text-transform:uppercase;color:var(--blue-deep);font-weight:700;}
+
+/* ===================== ACHIEVEMENT STRIP ===================== */
+.achieve-strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;text-align:center;}
+.achieve-strip div{flex:1;min-width:130px;}
+.achieve-strip strong{display:block;font-family:'Baloo 2';font-size:2.1rem;color:#fff;}
+.achieve-strip span{font-size:.85rem;color:#c7d9e6;}
+
+/* ===================== CTA BANNER ===================== */
+.cta-banner{
+  background:linear-gradient(120deg,var(--leaf-deep) 0%, var(--leaf) 100%);
+  border-radius:24px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;color:#fff;
+}
+.cta-banner h3{color:#fff;margin-bottom:6px;}
+.cta-banner p{color:#e3f4e7;margin:0;}
+
+/* ===================== STEP LIST (ADMISSIONS) ===================== */
+.step-list{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step-num{
+  flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:700;
+}
+.step h4{margin-bottom:4px;font-size:1.05rem;}
+.step p{margin:0;font-size:.94rem;}
+
+/* ===================== TABLE ===================== */
+table.dates{width:100%;border-collapse:collapse;}
+table.dates th, table.dates td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem;}
+table.dates th{color:var(--navy);font-family:'Baloo 2';font-size:.95rem;}
+
+/* ===================== FORMS ===================== */
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow-sm);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-grid .full{grid-column:1/-1;}
+.field label{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.field input, .field select, .field textarea{
+  width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;
+  background:var(--cream);transition:border-color .15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--blue);outline:none;background:#fff;}
+.field textarea{resize:vertical;min-height:100px;}
+.form-success{
+  display:none;background:var(--leaf-tint);border:1.5px solid var(--leaf);border-radius:12px;
+  padding:16px 18px;color:var(--leaf-deep);font-weight:600;align-items:center;gap:10px;margin-top:18px;
+}
+.form-success.show{display:flex;}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr;}.principal-card,.form-card{padding:24px;}}
+
+/* ===================== FAQ ACCORDION ===================== */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;padding:18px 4px;
+  display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--navy);font-size:.98rem;
+}
+.faq-q .chev{transition:transform .2s ease;flex:none;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a p{padding:0 4px 18px;margin:0;font-size:.94rem;}
+
+/* ===================== FACULTY ===================== */
+.faculty-card{text-align:center;}
+.avatar{
+  width:88px;height:88px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2';font-weight:700;font-size:1.5rem;color:#fff;
+}
+.faculty-card h4{margin-bottom:2px;font-size:1.02rem;}
+.faculty-role{font-size:.82rem;color:var(--leaf-deep);font-weight:700;margin-bottom:8px;display:block;}
+.faculty-card p{font-size:.88rem;}
+
+/* ===================== CALENDAR ===================== */
+.cal-wrap{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;}
+.cal-grid .dow{font-size:.72rem;font-weight:700;color:var(--mist);text-transform:uppercase;padding-bottom:6px;}
+.cal-cell{
+  aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:.85rem;background:var(--cream);position:relative;color:var(--ink);
+}
+.cal-cell.empty{background:transparent;}
+.cal-cell.has-event{background:var(--blue-tint);font-weight:700;color:var(--blue-deep);}
+.cal-cell .dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);position:absolute;bottom:6px;}
+.cal-cell.today{outline:2px solid var(--sun);}
+
+/* ===================== GALLERY ===================== */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.gallery-card{
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--white);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.gallery-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.gallery-thumb{height:160px;display:flex;align-items:center;justify-content:center;color:#fff;}
+.gallery-card .cap{padding:14px 16px;}
+.gallery-card .cap strong{display:block;font-size:.92rem;color:var(--navy);}
+.gallery-card .cap span{font-size:.78rem;color:var(--mist);}
+.lightbox{
+  position:fixed;inset:0;background:rgba(15,30,40,0.78);display:none;align-items:center;justify-content:center;
+  z-index:1000;padding:24px;
+}
+.lightbox.open{display:flex;}
+.lightbox-inner{background:#fff;border-radius:var(--radius);max-width:520px;width:100%;overflow:hidden;}
+.lightbox-hero{height:240px;display:flex;align-items:center;justify-content:center;color:#fff;}
+.lightbox-body{padding:24px;}
+.lightbox-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.15);border:none;color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;}
+@media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.gallery-grid{grid-template-columns:1fr;}}
+
+/* ===================== CONTACT ===================== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;}
+.contact-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.contact-row h4{margin:0 0 2px;font-size:.98rem;}
+.contact-row p{margin:0;font-size:.92rem;}
+.map-art{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+
+/* ===================== FOOTER ===================== */
+footer.site{background:var(--navy);color:#cfe2f0;padding:56px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;}
+.footer-grid h4{color:#fff;font-family:'Baloo 2';font-size:1rem;margin-bottom:14px;}
+.footer-grid a{color:#cfe2f0;font-size:.9rem;}
+.footer-grid li{margin-bottom:10px;}
+.footer-grid li a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.12);margin-top:36px;padding-top:20px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#9bb6c8;
+}
+.social-row{display:flex;gap:10px;margin-top:6px;}
+.social-row a{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;
+}
+.social-row a:hover{background:rgba(255,255,255,0.18);}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site">
+  <div class="nav-row">
+    <button class="brand" onclick="goTo('home')" aria-label="Green Valley School home">
+      <span class="brand-mark">GV</span>
+      <span class="brand-text"><strong>Green Valley School</strong><span>Grow · Learn · Flourish</span></span>
+    </button>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-link" data-page="home" onclick="goTo('home')">Home</button>
+      <button class="nav-link" data-page="about" onclick="goTo('about')">About</button>
+      <button class="nav-link" data-page="admissions" onclick="goTo('admissions')">Admissions</button>
+      <button class="nav-link" data-page="academics" onclick="goTo('academics')">Academics</button>
+      <button class="nav-link" data-page="faculty" onclick="goTo('faculty')">Faculty</button>
+      <button class="nav-link" data-page="events" onclick="goTo('events')">Events</button>
+      <button class="nav-link" data-page="gallery" onclick="goTo('gallery')">Gallery</button>
+      <button class="nav-link" data-page="contact" onclick="goTo('contact')">Contact</button>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-navy btn-sm desktop-only" onclick="goTo('admissions')">Apply Now</button>
+      <button class="hamburger" onclick="toggleMobile()" aria-label="Open menu">
+        <svg class="i" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <button class="nav-link" data-page="home" onclick="goTo('home')">Home</button>
+    <button class="nav-link" data-page="about" onclick="goTo('about')">About School</button>
+    <button class="nav-link" data-page="admissions" onclick="goTo('admissions')">Admissions</button>
+    <button class="nav-link" data-page="academics" onclick="goTo('academics')">Academics</button>
+    <button class="nav-link" data-page="faculty" onclick="goTo('faculty')">Faculty</button>
+    <button class="nav-link" data-page="events" onclick="goTo('events')">Events</button>
+    <button class="nav-link" data-page="gallery" onclick="goTo('gallery')">Gallery</button>
+    <button class="nav-link" data-page="contact" onclick="goTo('contact')">Contact</button>
+    <button class="btn btn-primary" onclick="goTo('admissions')">Apply Now</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="page active" data-page="home" id="home">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Admissions Open for 2026–27</span>
+        <h1>Where Every Child's Potential Takes Root</h1>
+        <p class="lead">Green Valley School blends strong academics, caring teachers, and room to explore — so every student grows with confidence, from their first day in Pre-K to graduation.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goTo('admissions')">Start Admission Inquiry</button>
+          <button class="btn" style="border-color:var(--line);color:var(--navy);background:#fff;" onclick="goTo('gallery')">Take a Virtual Tour</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>27+</strong><span>Years of Teaching</span></div>
+          <div><strong>1,150</strong><span>Students Enrolled</span></div>
+          <div><strong>96%</strong><span>Board Result Avg.</span></div>
+          <div><strong>1:18</strong><span>Teacher Ratio</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="420" cy="80" r="46" fill="#F0A23B" opacity="0.9"/>
+          <circle cx="120" cy="60" r="20" fill="#fff" opacity="0.8"/>
+          <circle cx="160" cy="70" r="28" fill="#fff" opacity="0.8"/>
+          <circle cx="100" cy="80" r="16" fill="#fff" opacity="0.8"/>
+          <path d="M0,260 C90,210 150,300 240,250 C330,200 390,280 520,230 L520,420 L0,420 Z" fill="#3DA35D" opacity="0.55"/>
+          <path d="M0,300 C100,260 180,330 260,290 C350,245 410,320 520,280 L520,420 L0,420 Z" fill="#2E8047"/>
+          <g>
+            <rect x="195" y="190" width="120" height="90" rx="6" fill="#fff"/>
+            <polygon points="185,195 255,150 325,195" fill="#1E5F94"/>
+            <rect x="240" y="220" width="30" height="60" rx="3" fill="#2C7CC1"/>
+            <rect x="205" y="205" width="22" height="22" rx="3" fill="#EAF3FB"/>
+            <rect x="283" y="205" width="22" height="22" rx="3" fill="#EAF3FB"/>
+            <rect x="247" y="142" width="8" height="22" fill="#1E5F94"/>
+            <rect x="243" y="138" width="22" height="10" fill="#F0A23B"/>
+          </g>
+          <path d="M30,420 C70,330 120,300 195,280" stroke="#fff" stroke-width="6" stroke-dasharray="2 10" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="divider-hill" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="#FBFBF7"/></svg>
+  </div>
+
+  <!-- Notice + Events quick strip -->
+  <div class="block tight">
+    <div class="container grid grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h3 style="margin:0;font-size:1.15rem;">📌 Notice Board</h3>
+          <a href="#" onclick="goTo('admissions');return false;" style="font-size:.85rem;font-weight:700;">View all →</a>
+        </div>
+        <ul>
+          <li class="notice-item">
+            <span class="tag tag-new">New</span>
+            <div><strong style="display:block;font-size:.95rem;">Admissions open for Grade 1–9, session 2026–27</strong><span style="font-size:.82rem;color:var(--mist);">Posted 2 days ago</span></div>
+          </li>
+          <li class="notice-item">
+            <span class="tag tag-info">Info</span>
+            <div><strong style="display:block;font-size:.95rem;">Summer break resumes — school reopens July 1</strong><span style="font-size:.82rem;color:var(--mist);">Posted 5 days ago</span></div>
+          </li>
+          <li class="notice-item">
+            <span class="tag tag-event">Event</span>
+            <div><strong style="display:block;font-size:.95rem;">Annual Sports Day rehearsal schedule released</strong><span style="font-size:.82rem;color:var(--mist);">Posted 1 week ago</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h3 style="margin:0;font-size:1.15rem;">🗓️ Upcoming Events</h3>
+          <a href="#" onclick="goTo('events');return false;" style="font-size:.85rem;font-weight:700;">Full calendar →</a>
+        </div>
+        <ul>
+          <li class="event-item">
+            <div class="date-chip"><strong>24</strong><span>Jun</span></div>
+            <div><strong style="display:block;font-size:.95rem;">Parent–Teacher Meeting</strong><span style="font-size:.82rem;color:var(--mist);">Main Auditorium · 10:00 AM</span></div>
+          </li>
+          <li class="event-item">
+            <div class="date-chip"><strong>02</strong><span>Jul</span></div>
+            <div><strong style="display:block;font-size:.95rem;">New Session Orientation Day</strong><span style="font-size:.82rem;color:var(--mist);">All Grades · 9:00 AM</span></div>
+          </li>
+          <li class="event-item">
+            <div class="date-chip"><strong>15</strong><span>Jul</span></div>
+            <div><strong style="display:block;font-size:.95rem;">Inter-House Science Fair</strong><span style="font-size:.82rem;color:var(--mist);">Science Block · All Day</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why choose us -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Families Choose Us</span>
+        <h2>A Place Where Children Feel Safe, Seen, and Challenged</h2>
+        <p>Every part of school life is designed around one goal: helping each child build confidence, curiosity, and character.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="feature-card">
+          <div class="icon-wrap"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div><h3>Strong Academics</h3><p>CBSE-aligned curriculum with small class sizes and individual attention.</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap blue"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><h3>Safe Campus</h3><p>CCTV-monitored grounds, trained staff, and secure entry for total peace of mind.</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap sun"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div>
+          <div><h3>Experienced Faculty</h3><p>Teachers averaging 12+ years of classroom experience and ongoing training.</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+          <div><h3>Holistic Growth</h3><p>40+ clubs and sports spanning arts, robotics, music, and athletics.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Principal preview -->
+  <div class="block alt">
+    <div class="container">
+      <div class="principal-card">
+        <div class="principal-photo">AS</div>
+        <div>
+          <span class="eyebrow blue">Principal's Message</span>
+          <span class="quote-mark">"</span>
+          <p style="color:var(--ink);font-size:1.08rem;">At Green Valley, we believe a school's true measure is not just in exam results, but in the kindness, curiosity, and resilience our students carry into the world. Every child here is known by name — and known well.</p>
+          <p style="margin:0;font-weight:700;color:var(--navy);">Dr. Anita Sharma <span style="font-weight:500;color:var(--mist);">— Principal, Green Valley School</span></p>
+          <a href="#" onclick="goTo('about');return false;" style="font-weight:700;font-size:.9rem;">Read the full message →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements -->
+  <div class="block navy">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow sun">Our Achievements</span><h2 style="color:#fff;">Recognised for Results, Loved for Care</h2></div>
+      <div class="achieve-strip">
+        <div><strong>96%</strong><span>Avg. Board Results</span></div>
+        <div><strong>12</strong><span>State-Level Sports Medals (2025)</span></div>
+        <div><strong>4</strong><span>National Olympiad Toppers</span></div>
+        <div><strong>1st</strong><span>District Eco-School Award, 2024</span></div>
+        <div><strong>1,150+</strong><span>Happy Students</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="block">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>Ready to begin your child's journey with us?</h3>
+          <p>Our admissions team typically responds to inquiries within one working day.</p>
+        </div>
+        <button class="btn" style="background:#fff;color:var(--leaf-deep);" onclick="goTo('admissions')">Submit an Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="page" data-page="about" id="about">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>About School</span></div>
+      <h1>About Green Valley School</h1>
+      <p>Founded in 1998, Green Valley School has grown from a single campus of 80 students into a thriving K–12 community of over 1,150 learners — without ever losing sight of why we started.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div>
+        <span class="eyebrow">Our Story</span>
+        <h2>Built on One Simple Belief</h2>
+        <p>We believe every child grows best in an environment that balances structure with warmth. What began as a small neighbourhood school is today a full K–12 campus, but our founding promise remains unchanged: know every child by name, and help them flourish at their own pace.</p>
+        <p>Today, Green Valley is home to over 1,150 students, 85 faculty members, and a campus built for both focused learning and free, joyful play.</p>
+      </div>
+      <div>
+        <span class="eyebrow blue">Mission &amp; Vision</span>
+        <h2>What Guides Us Daily</h2>
+        <div class="card" style="margin-bottom:16px;"><strong style="color:var(--navy);">Our Mission</strong><p style="margin:6px 0 0;">To nurture confident, curious, and compassionate learners through a balance of academic rigour and personal attention.</p></div>
+        <div class="card"><strong style="color:var(--navy);">Our Vision</strong><p style="margin:6px 0 0;">To be the school families trust most for shaping capable, grounded young people ready for any path they choose.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block alt">
+    <div class="container">
+      <div class="principal-card">
+        <div class="principal-photo">AS</div>
+        <div>
+          <span class="eyebrow blue">Principal's Message</span>
+          <h2 style="margin-bottom:10px;">A Note from Our Principal</h2>
+          <p style="color:var(--ink);">Dear Parents and Guardians,<br><br>
+          Welcome to Green Valley School. Choosing a school is one of the most important decisions a family makes, and I don't take that trust lightly. Our teachers are trained not just to teach a syllabus, but to notice the quiet child who needs encouragement and the confident child who needs a new challenge.<br><br>
+          We measure our success in the curiosity our students carry home, the kindness they show their classmates, and yes — the results they achieve when it's time to take the next step. I invite you to visit our campus, meet our teachers, and see for yourself why so many families call Green Valley home.</p>
+          <p style="margin:0;font-weight:700;color:var(--navy);">Dr. Anita Sharma <span style="font-weight:500;color:var(--mist);">— Principal</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Campus &amp; Values</span><h2>What Makes Our Campus Different</h2></div>
+      <div class="grid grid-4">
+        <div class="feature-card"><div class="icon-wrap"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div><h3>12-Acre Campus</h3><p>Open playgrounds, science labs, and a 20,000-volume library.</p></div></div>
+        <div class="feature-card"><div class="icon-wrap blue"><svg class="i" viewBox="0 0 24 24"><path d="M2 3h6l2 4h8l2 14H6L2 3z"/></svg></div><div><h3>Smart Classrooms</h3><p>Interactive boards across all sections, Pre-K through Grade 12.</p></div></div>
+        <div class="feature-card"><div class="icon-wrap sun"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h3>On-Campus Clinic</h3><p>Full-time nurse and tie-up with a nearby hospital for emergencies.</p></div></div>
+        <div class="feature-card"><div class="icon-wrap"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><div><h3>Sports Complex</h3><p>Athletics track, swimming pool, and indoor courts for year-round play.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMISSIONS ===================== -->
+<section class="page" data-page="admissions" id="admissions">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Admissions</span></div>
+      <h1>Admissions — Session 2026–27</h1>
+      <p>We're currently accepting applications for Pre-K through Grade 9. Here's everything you need to know to get started.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div>
+        <span class="eyebrow">How It Works</span>
+        <h2>Our Admission Process</h2>
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div><h4>Submit an Inquiry</h4><p>Fill the form below or call our front office. We'll send you the full info pack within 24 hours.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div><h4>Campus Visit &amp; Tour</h4><p>Walk the campus, meet faculty, and see classrooms in session before deciding.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div><h4>Assessment / Interaction</h4><p>An age-appropriate interaction (Pre-K–2) or a short assessment (Grade 3 and above).</p></div></div>
+          <div class="step"><div class="step-num">4</div><div><h4>Offer &amp; Document Submission</h4><p>Confirm the seat by submitting documents and the admission fee.</p></div></div>
+          <div class="step"><div class="step-num">5</div><div><h4>Welcome Orientation</h4><p>Meet your child's class teacher and get the full session calendar.</p></div></div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <span class="eyebrow blue">Key Dates</span>
+          <h2>Important Admission Dates</h2>
+          <table class="dates">
+            <tr><th>Milestone</th><th>Date</th></tr>
+            <tr><td>Applications open</td><td>May 1, 2026</td></tr>
+            <tr><td>Campus tours (by appointment)</td><td>May – July 2026</td></tr>
+            <tr><td>Assessment window</td><td>July 10–20, 2026</td></tr>
+            <tr><td>Offer letters released</td><td>July 28, 2026</td></tr>
+            <tr><td>Session begins</td><td>Sept 1, 2026</td></tr>
+          </table>
+        </div>
+
+        <div style="margin-top:36px;">
+          <span class="eyebrow sun">Good to Know</span>
+          <h2>FAQs</h2>
+          <div id="faqList">
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">What is the minimum age for Pre-K? <svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-a"><p>Children must turn 3 years old by June 1 of the admission year for Pre-K entry.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do you offer transport and bus routes? <svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-a"><p>Yes — we run bus routes covering most neighbourhoods within 12 km of the campus. Routes are confirmed after enrolment.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Is there a sibling priority policy? <svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-a"><p>Siblings of currently enrolled students receive priority consideration during the assessment stage.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">What documents are required at admission? <svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-a"><p>Birth certificate, previous report card (if any), transfer certificate (for Grade 2+), and address proof.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card" id="admissionForm">
+          <span class="eyebrow">Admission Inquiry</span>
+          <h2 style="margin-bottom:6px;">Request Information</h2>
+          <p style="margin-bottom:22px;">Tell us a little about your child and we'll be in touch within one working day.</p>
+          <form onsubmit="submitForm(event,'admission')">
+            <div class="form-grid">
+              <div class="field"><label for="p-name">Parent / Guardian Name *</label><input id="p-name" type="text" required placeholder="Full name"></div>
+              <div class="field"><label for="p-phone">Phone Number *</label><input id="p-phone" type="tel" required placeholder="+1 (555) 000-0000"></div>
+              <div class="field full"><label for="p-email">Email Address *</label><input id="p-email" type="email" required placeholder="you@example.com"></div>
+              <div class="field"><label for="c-name">Child's Name *</label><input id="c-name" type="text" required placeholder="Child's full name"></div>
+              <div class="field">
+                <label for="c-grade">Grade Applying For *</label>
+                <select id="c-grade" required>
+                  <option value="">Select grade</option>
+                  <option>Pre-K</option><option>Kindergarten</option>
+                  <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                  <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+                  <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+                </select>
+              </div>
+              <div class="field full"><label for="msg">Message (optional)</label><textarea id="msg" placeholder="Any questions for our admissions team?"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Submit Inquiry</button>
+            <div class="form-success" id="admissionSuccess">
+              <svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;"><polyline points="20 6 9 17 4 12"/></svg>
+              Thank you! Your inquiry has been received — our admissions team will reach out shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACADEMICS ===================== -->
+<section class="page" data-page="academics" id="academics">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Academics</span></div>
+      <h1>Academics at Green Valley</h1>
+      <p>A CBSE-aligned curriculum designed to build strong fundamentals in the early years and real-world readiness by senior school.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Curriculum by Stage</span><h2>A Clear Path from Pre-K to Grade 12</h2></div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon-wrap sun" style="margin-bottom:14px;"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+          <h3>Primary (Pre-K – Grade 5)</h3>
+          <p>Play-based and activity-led learning that builds literacy, numeracy, and social skills through hands-on exploration.</p>
+        </div>
+        <div class="card">
+          <div class="icon-wrap blue" style="margin-bottom:14px;"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <h3>Middle School (Grades 6–8)</h3>
+          <p>Subject specialisation begins, with labs, project work, and the start of co-curricular tracks in arts and sport.</p>
+        </div>
+        <div class="card">
+          <div class="icon-wrap" style="margin-bottom:14px;"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Senior School (Grades 9–12)</h3>
+          <p>Streams in Science, Commerce, and Humanities, with dedicated career counselling from Grade 10 onward.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block alt">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div>
+        <span class="eyebrow blue">Core Subjects</span>
+        <h2>What Students Study</h2>
+        <div class="grid grid-2" style="gap:14px;">
+          <div class="card" style="padding:18px;"><strong>Languages</strong><p style="margin:4px 0 0;font-size:.88rem;">English, Hindi &amp; one foreign language option</p></div>
+          <div class="card" style="padding:18px;"><strong>Mathematics</strong><p style="margin:4px 0 0;font-size:.88rem;">Spiralled curriculum, math lab from Grade 3</p></div>
+          <div class="card" style="padding:18px;"><strong>Sciences</strong><p style="margin:4px 0 0;font-size:.88rem;">Physics, Chemistry, Biology with full lab access</p></div>
+          <div class="card" style="padding:18px;"><strong>Social Studies</strong><p style="margin:4px 0 0;font-size:.88rem;">History, Geography &amp; Civics with field projects</p></div>
+          <div class="card" style="padding:18px;"><strong>Computer Science</strong><p style="margin:4px 0 0;font-size:.88rem;">Coding from Grade 4, robotics from Grade 7</p></div>
+          <div class="card" style="padding:18px;"><strong>Arts &amp; Sport</strong><p style="margin:4px 0 0;font-size:.88rem;">Music, visual art, and 8+ competitive sports</p></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Our Approach</span>
+        <h2>Teaching Methodology</h2>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li class="feature-card"><div class="icon-wrap" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><p style="margin:0;"><strong style="color:var(--navy);">Activity-based learning</strong> — concepts taught through doing, not just memorising.</p></li>
+          <li class="feature-card"><div class="icon-wrap blue" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p style="margin:0;"><strong style="color:var(--navy);">Small group attention</strong> — average class size of 26 students, two teachers per section.</p></li>
+          <li class="feature-card"><div class="icon-wrap sun" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg></div><p style="margin:0;"><strong style="color:var(--navy);">Continuous assessment</strong> — regular low-stakes check-ins instead of high-pressure single exams.</p></li>
+          <li class="feature-card"><div class="icon-wrap" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M12 20l9-5-9-5-9 5 9 5z"/><path d="M12 12L3 7l9-5 9 5-9 5z"/></svg></div><p style="margin:0;"><strong style="color:var(--navy);">Career guidance from Grade 10</strong> — aptitude tests and one-on-one counselling sessions.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FACULTY ===================== -->
+<section class="page" data-page="faculty" id="faculty">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Faculty</span></div>
+      <h1>Meet Our Faculty</h1>
+      <p>85 educators, counsellors, and specialists — many with over a decade of classroom experience.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Leadership Team</span><h2>Department Heads</h2></div>
+      <div class="grid grid-4">
+        <div class="card faculty-card">
+          <div class="avatar" style="background:linear-gradient(155deg,var(--blue),var(--leaf));">AS</div>
+          <h4>Dr. Anita Sharma</h4><span class="faculty-role">Principal</span>
+          <p>Ph.D in Education · 22 years in academic leadership</p>
+        </div>
+        <div class="card faculty-card">
+          <div class="avatar" style="background:linear-gradient(155deg,#2C7CC1,#1E5F94);">RK</div>
+          <h4>Rajesh Kumar</h4><span class="faculty-role">Vice Principal, Senior School</span>
+          <p>M.Sc Physics · 18 years teaching experience</p>
+        </div>
+        <div class="card faculty-card">
+          <div class="avatar" style="background:linear-gradient(155deg,#3DA35D,#2E8047);">MP</div>
+          <h4>Meera Pillai</h4><span class="faculty-role">Head, Primary Wing</span>
+          <p>B.Ed Early Childhood · 15 years teaching experience</p>
+        </div>
+        <div class="card faculty-card">
+          <div class="avatar" style="background:linear-gradient(155deg,#F0A23B,#C97E1F);">SD</div>
+          <h4>Sanjay D'Souza</h4><span class="faculty-role">Head, Sports &amp; Athletics</span>
+          <p>National-level coach · 14 years with Green Valley</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow blue">Subject Specialists</span><h2>A Few Familiar Faces Around Campus</h2></div>
+      <div class="grid grid-4">
+        <div class="card faculty-card"><div class="avatar" style="background:linear-gradient(155deg,#2C7CC1,#3DA35D);">NV</div><h4>Neha Verma</h4><span class="faculty-role">Mathematics</span><p>Grades 6–10 · 11 years experience</p></div>
+        <div class="card faculty-card"><div class="avatar" style="background:linear-gradient(155deg,#3DA35D,#F0A23B);">AK</div><h4>Arjun Khanna</h4><span class="faculty-role">Computer Science</span><p>Grades 4–12 · Robotics Club mentor</p></div>
+        <div class="card faculty-card"><div class="avatar" style="background:linear-gradient(155deg,#F0A23B,#2C7CC1);">TL</div><h4>Tara Lobo</h4><span class="faculty-role">English &amp; Drama</span><p>Grades 6–9 · School play director</p></div>
+        <div class="card faculty-card"><div class="avatar" style="background:linear-gradient(155deg,#1E5F94,#3DA35D);">PJ</div><h4>Priya Joshi</h4><span class="faculty-role">School Counsellor</span><p>M.A Psychology · Wellness programme lead</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section class="page" data-page="events" id="events">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Events</span></div>
+      <h1>School Calendar &amp; Events</h1>
+      <p>Stay up to date with everything happening on campus this term.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <h3 style="margin:0;">June 2026</h3>
+          <span class="tag tag-event">3 events this month</span>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <p style="margin-top:16px;font-size:.82rem;display:flex;align-items:center;gap:6px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--leaf);display:inline-block;"></span> Marked dates have a scheduled event
+        </p>
+      </div>
+
+      <div>
+        <span class="eyebrow">What's Coming Up</span>
+        <h2 style="margin-bottom:18px;">Upcoming Events</h2>
+        <div class="card">
+          <ul>
+            <li class="event-item">
+              <div class="date-chip"><strong>24</strong><span>Jun</span></div>
+              <div><strong style="display:block;font-size:.97rem;">Parent–Teacher Meeting</strong><p style="margin:2px 0 0;font-size:.86rem;">Main Auditorium · 10:00 AM – 1:00 PM. Term-end progress discussion for Grades 1–8.</p></div>
+            </li>
+            <li class="event-item">
+              <div class="date-chip"><strong>28</strong><span>Jun</span></div>
+              <div><strong style="display:block;font-size:.97rem;">Faculty Development Workshop</strong><p style="margin:2px 0 0;font-size:.86rem;">Staff Room · 9:00 AM. School closed for students.</p></div>
+            </li>
+            <li class="event-item">
+              <div class="date-chip"><strong>02</strong><span>Jul</span></div>
+              <div><strong style="display:block;font-size:.97rem;">New Session Orientation Day</strong><p style="margin:2px 0 0;font-size:.86rem;">All Grades · 9:00 AM. Meet your child's new class teacher.</p></div>
+            </li>
+            <li class="event-item">
+              <div class="date-chip"><strong>15</strong><span>Jul</span></div>
+              <div><strong style="display:block;font-size:.97rem;">Inter-House Science Fair</strong><p style="margin:2px 0 0;font-size:.86rem;">Science Block · All day. Open for parents after 2:00 PM.</p></div>
+            </li>
+            <li class="event-item">
+              <div class="date-chip"><strong>22</strong><span>Jul</span></div>
+              <div><strong style="display:block;font-size:.97rem;">Annual Sports Day</strong><p style="margin:2px 0 0;font-size:.86rem;">Sports Complex · 8:00 AM. Families welcome.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="page" data-page="gallery" id="gallery">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Gallery</span></div>
+      <h1>Student Gallery</h1>
+      <p>A glimpse into everyday life at Green Valley — from classrooms to playgrounds to the big stage.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="page" data-page="contact" id="contact">
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">Home / <span>Contact</span></div>
+      <h1>Get in Touch</h1>
+      <p>Questions about admissions, academics, or campus visits? We're here to help.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Contact Details</span>
+        <h2>Reach Our Front Office</h2>
+        <div class="contact-row">
+          <div class="icon-wrap" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Campus Address</h4><p>24 Hilltop Lane, Green Valley, Springvale, 4th Avenue District</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-wrap blue" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h4>Phone</h4><p>+1 (555) 014-2789 (Front Office, 8 AM – 4 PM)</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-wrap sun" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></div>
+          <div><h4>Email</h4><p>admissions@greenvalleyschool.org</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-wrap" style="width:40px;height:40px;"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><h4>Office Hours</h4><p>Monday – Friday, 8:00 AM – 4:00 PM · Saturday by appointment</p></div>
+        </div>
+
+        <div class="map-art" style="margin-top:28px;">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="400" height="220" fill="#EAF3FB"/>
+            <path d="M0,160 C80,130 160,180 240,150 C300,130 350,160 400,140 L400,220 L0,220 Z" fill="#EAF6EC"/>
+            <path d="M40,0 L40,220 M120,0 L120,220 M200,0 L200,220 M280,0 L280,220 M360,0 L360,220" stroke="#dbe7ee" stroke-width="2"/>
+            <path d="M0,60 L400,60 M0,110 L400,110 M0,170 L400,170" stroke="#dbe7ee" stroke-width="2"/>
+            <circle cx="220" cy="100" r="9" fill="#2C7CC1"/>
+            <path d="M220,82 a18,18 0 1,1 -0.1,0 z" fill="none" stroke="#1E5F94" stroke-width="3"/>
+            <path d="M220,64 L220,90" stroke="#1E5F94" stroke-width="3"/>
+            <text x="200" y="200" font-family="Inter, sans-serif" font-size="12" fill="#62707C">Illustrative map — campus location</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <span class="eyebrow blue">General Inquiry</span>
+        <h2 style="margin-bottom:6px;">Send Us a Message</h2>
+        <p style="margin-bottom:22px;">For admissions, use the dedicated inquiry form on the Admissions page — for everything else, write to us here.</p>
+        <form onsubmit="submitForm(event,'contact')">
+          <div class="form-grid">
+            <div class="field"><label for="ct-name">Full Name *</label><input id="ct-name" type="text" required placeholder="Your name"></div>
+            <div class="field"><label for="ct-phone">Phone Number</label><input id="ct-phone" type="tel" placeholder="+1 (555) 000-0000"></div>
+            <div class="field full"><label for="ct-email">Email Address *</label><input id="ct-email" type="email" required placeholder="you@example.com"></div>
+            <div class="field full">
+              <label for="ct-subject">Subject *</label>
+              <select id="ct-subject" required>
+                <option value="">Select a topic</option>
+                <option>General Question</option>
+                <option>Campus Tour Request</option>
+                <option>Fee &amp; Billing Query</option>
+                <option>Transport / Bus Route</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field full"><label for="ct-msg">Message *</label><textarea id="ct-msg" required placeholder="How can we help?"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Send Message</button>
+          <div class="form-success" id="contactSuccess">
+            <svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;"><polyline points="20 6 9 17 4 12"/></svg>
+            Thanks for reaching out — we'll reply within one working day.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site">
+  <div class="container footer-grid">
+    <div>
+      <span class="brand-text" style="margin-bottom:10px;display:block;"><strong style="color:#fff;">Green Valley School</strong><span style="color:#9bb6c8;">Grow · Learn · Flourish</span></span>
+      <p style="color:#9bb6c8;font-size:.88rem;max-width:280px;">A K–12 school nurturing confident, curious learners since 1998.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg class="i" style="width:16px;height:16px;color:#fff;" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg class="i" style="width:16px;height:16px;color:#fff;" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg class="i" style="width:16px;height:16px;color:#fff;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 16 12 10 15"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#" onclick="goTo('about');return false;">About School</a></li>
+        <li><a href="#" onclick="goTo('academics');return false;">Academics</a></li>
+        <li><a href="#" onclick="goTo('faculty');return false;">Faculty</a></li>
+        <li><a href="#" onclick="goTo('gallery');return false;">Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Admissions</h4>
+      <ul>
+        <li><a href="#" onclick="goTo('admissions');return false;">How to Apply</a></li>
+        <li><a href="#" onclick="goTo('admissions');return false;">Key Dates</a></li>
+        <li><a href="#" onclick="goTo('events');return false;">School Calendar</a></li>
+        <li><a href="#" onclick="goTo('contact');return false;">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit Us</h4>
+      <ul>
+        <li style="color:#9bb6c8;">24 Hilltop Lane, Green Valley</li>
+        <li style="color:#9bb6c8;">+1 (555) 014-2789</li>
+        <li style="color:#9bb6c8;">admissions@greenvalleyschool.org</li>
+        <li style="color:#9bb6c8;">Mon–Fri, 8 AM – 4 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Green Valley School. All rights reserved.</span>
+    <span>Template content — replace with your school's real details.</span>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <div class="lightbox-hero" id="lightboxHero"></div>
+    <div class="lightbox-body">
+      <h3 id="lightboxTitle" style="margin-bottom:6px;"></h3>
+      <p id="lightboxDesc" style="margin:0;"></p>
+    </div>
+  </div>
+  <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">
+    <svg class="i" style="width:18px;height:18px;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<script>
+/* ===================== NAVIGATION ===================== */
+function goTo(page){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('active', p.dataset.page === page); });
+  document.querySelectorAll('.nav-link').forEach(function(b){ b.classList.toggle('active', b.dataset.page === page); });
+  var panel = document.getElementById('mobilePanel');
+  if(panel) panel.classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toggleMobile(){
+  document.getElementById('mobilePanel').classList.toggle('open');
+}
+
+/* ===================== FORMS ===================== */
+function submitForm(e, kind){
+  e.preventDefault();
+  var successId = kind === 'admission' ? 'admissionSuccess' : 'contactSuccess';
+  var el = document.getElementById(successId);
+  el.classList.add('show');
+  e.target.reset();
+  el.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ===================== FAQ ===================== */
+function toggleFaq(btn){
+  var item = btn.closest('.faq-item');
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+  if(!wasOpen) item.classList.add('open');
+}
+
+/* ===================== CALENDAR (June 2026) ===================== */
+(function buildCalendar(){
+  var grid = document.getElementById('calendarGrid');
+  if(!grid) return;
+  var dows = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  dows.forEach(function(d){
+    var el = document.createElement('div');
+    el.className = 'dow';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+  // June 2026 starts on a Monday
+  var firstDayOffset = 1;
+  var daysInMonth = 30;
+  var eventDays = [24, 28];
+  var today = 20;
+  for(var i=0;i<firstDayOffset;i++){
+    var blank = document.createElement('div');
+    blank.className = 'cal-cell empty';
+    grid.appendChild(blank);
+  }
+  for(var d=1; d<=daysInMonth; d++){
+    var cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    if(eventDays.indexOf(d) !== -1) cell.className += ' has-event';
+    if(d === today) cell.className += ' today';
+    cell.innerHTML = d + (eventDays.indexOf(d) !== -1 ? '<span class="dot"></span>' : '');
+    grid.appendChild(cell);
+  }
+})();
+
+/* ===================== GALLERY ===================== */
+var galleryItems = [
+  {title:'Annual Sports Day', desc:'Students from every house compete in track and field events on our sports complex.', g:['#2C7CC1','#1E5F94'], icon:'🏃'},
+  {title:'Science Exhibition', desc:'Grade 8 students present their inter-house science fair projects to parents and judges.', g:['#3DA35D','#2E8047'], icon:'🔬'},
+  {title:'Annual Day Performance', desc:'The whole school comes together for music, dance, and drama on our main stage.', g:['#F0A23B','#C97E1F'], icon:'🎭'},
+  {title:'Art &amp; Craft Exhibit', desc:'Student artwork from Pre-K to Grade 10 on display in the main hall.', g:['#1E5F94','#3DA35D'], icon:'🎨'},
+  {title:'Field Trip — Eco Park', desc:'Grade 5 students learn about local ecosystems on a guided nature walk.', g:['#2E8047','#F0A23B'], icon:'🌿'},
+  {title:'Graduation Day', desc:'Our Grade 12 batch celebrates the culmination of thirteen years at Green Valley.', g:['#1E5F94','#2C7CC1'], icon:'🎓'},
+  {title:'Robotics Club Demo', desc:"Middle schoolers showcase robots built during this term's after-school programme.", g:['#143A5C','#2C7CC1'], icon:'🤖'},
+  {title:'Library Reading Hour', desc:'Primary students enjoy weekly story-time sessions in our 20,000-volume library.', g:['#F0A23B','#3DA35D'], icon:'📚'},
+  {title:'Inter-School Debate', desc:'Our senior debate team hosts visiting schools for a friendly inter-school competition.', g:['#2C7CC1','#143A5C'], icon:'🗣️'}
+];
+(function buildGallery(){
+  var grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  galleryItems.forEach(function(item, idx){
+    var card = document.createElement('div');
+    card.className = 'gallery-card';
+    card.onclick = function(){ openLightbox(idx); };
+    card.innerHTML =
+      '<div class="gallery-thumb" style="background:linear-gradient(135deg,'+item.g[0]+','+item.g[1]+');font-size:2.4rem;">'+item.icon+'</div>' +
+      '<div class="cap"><strong>'+item.title+'</strong><span>Tap to view details</span></div>';
+    grid.appendChild(card);
+  });
+})();
+function openLightbox(idx){
+  var item = galleryItems[idx];
+  document.getElementById('lightboxHero').style.background = 'linear-gradient(135deg,'+item.g[0]+','+item.g[1]+')';
+  document.getElementById('lightboxHero').style.fontSize = '4rem';
+  document.getElementById('lightboxHero').textContent = item.icon;
+  document.getElementById('lightboxTitle').textContent = item.title;
+  document.getElementById('lightboxDesc').textContent = item.desc.replace('&amp;','&');
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(e){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
